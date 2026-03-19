@@ -1,0 +1,41 @@
+class Solution {
+    // here
+//     Example with piles = [3,6,7,11], h = 8
+// Let’s test k = 4:
+// - Pile with 3 bananas: 3/4=0.75. Round up → 1 hour.
+// - Pile with 6 bananas: 6/4=1.5. Round up → 2 hours.
+// - Pile with 7 bananas: 7/4=1.75. Round up → 2 hours.
+// - Pile with 11 bananas: 11/4=2.75. Round up → 3 hours.
+// Now add them: 1+2+2+3=8 hours.
+// That fits exactly into the allowed time (h = 8)
+
+    public int minEatingSpeed(int[] piles, int h) {
+
+
+        int n=piles.length;
+        int max=0;
+        for(int i=0;i<n;i++){
+           max= Math.max(max,piles[i]);
+        }
+        int l=1,r=max;
+        while(l<r){
+            // here mid is nothing but our k
+            int mid=l+(r-l)/2;
+            int sum=0;
+            for(int i=0;i<n;i++){
+                // here we can use this but it is a Floating-point
+                // sum+=Math.ceil((double)piles[i]/mid);
+
+                // this is Integer trick (a+b-1)/b
+                sum+=(piles[i]+mid-1)/mid;
+            }
+            if(sum<=h){
+                r=mid;
+            }
+           else{
+                l=mid+1;
+            }
+        }
+        return l;
+    }
+}
